@@ -1,0 +1,18 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-dotenv>=1.0,<2
+
+# Reading code. A new version of a grammar can call its parts something else, so these stay close to
+# the versions that the tests were run with.
+tree-sitter>=0.24,<0.28
+tree-sitter-c-sharp>=0.23,<0.26
+tree-sitter-cpp>=0.23,<0.24
+tree-sitter-java>=0.23,<0.24
+tree-sitter-javascript>=0.23,<0.26
+tree-sitter-php>=0.23,<0.27
+tree-sitter-python>=0.23,<0.26
+tree-sitter-typescript>=0.23,<0.24
+
+# Writing the questions and comparing the answers. The app also works without a model.
+langchain>=1.0,<2
+langchain-google-genai>=4.0,<5

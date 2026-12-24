@@ -1,0 +1,345 @@
+/* The coloured band at the top of every page, with the tabs on its lower edge. */
+
+.band {
+  background: var(--band);
+  color: var(--on-band);
+}
+
+.top-bar,
+.band-body,
+.tabs,
+main {
+  max-width: var(--width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.band :focus-visible {
+  outline-color: #ffffff;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-stretch: 116%;
+  font-weight: 780;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.logo-a { fill: #ffffff; }
+.logo-b { fill: #f7b131; }
+.logo-c { fill: #35c9bf; }
+.logo-d { fill: #8ea6ff; }
+
+.top-end,
+.teacher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.teacher-name {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.band .icon-button:hover {
+  border-color: currentColor;
+}
+
+.band-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px 56px;
+  padding-block: 26px 28px;
+}
+
+.band-text {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-bottom: -4px;
+  color: var(--band-soft);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.back span {
+  font-size: 22px;
+  line-height: 1;
+  translate: 0 -1px;
+}
+
+.band-about {
+  display: grid;
+  gap: 2px;
+  max-width: 62ch;
+  color: var(--band-soft);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.band-about a {
+  color: #ffffff;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+}
+
+.band-text .actions {
+  margin-top: 8px;
+}
+
+.band-score {
+  margin-left: 6px;
+  font-size: 26px;
+  font-stretch: 116%;
+  font-weight: 760;
+}
+
+/* The picture of the project, set into the band like a panel of tiles into a wall. */
+.band-map,
+.band-aside > .mosaic {
+  display: block;
+  width: min(420px, 34vw);
+  padding: 5px;
+  background: var(--page);
+}
+
+.band-map .mosaic {
+  aspect-ratio: 420 / 170;
+}
+
+.band-map:hover {
+  outline: 3px solid var(--glow);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.switch select {
+  max-width: 260px;
+  border-color: rgb(255 255 255 / 0.6);
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.switch option {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs a {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 5px 5px 0 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tabs a:not([aria-current]):hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.tabs a:focus-visible {
+  outline-offset: -4px;
+}
+
+.tabs [aria-current] {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.tabs [aria-current]:focus-visible {
+  outline-color: var(--act);
+}
+
+.tab-count {
+  color: var(--band-soft);
+  font-weight: 500;
+}
+
+.tabs [aria-current] .tab-count {
+  color: var(--soft);
+}
+
+main {
+  padding-block: 34px 80px;
+}
+
+.message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 14px 18px;
+  border-left: 5px solid var(--brick);
+  background: var(--panel);
+}
+
+/* ---------------------------------------------------------------- a panel from the side */
+
+.drawer {
+  width: min(680px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.drawer::backdrop {
+  background: rgb(12 9 25 / 0.55);
+}
+
+.drawer[open] {
+  animation: come-in 0.22s ease-out;
+}
+
+@keyframes come-in {
+  from {
+    translate: 60px 0;
+    opacity: 0;
+  }
+}
+
+.drawer-body {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: 100%;
+  padding: 18px clamp(16px, 3vw, 30px) 40px;
+}
+
+.drawer-body header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer .toolbar {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- logging in */
+
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  max-width: none;
+  background: var(--band);
+}
+
+.login form {
+  display: grid;
+  gap: 14px;
+  width: min(420px, 100%);
+  padding: 28px 28px 20px;
+  background: var(--page);
+}
+
+.login h1 {
+  margin-block: 8px 4px;
+  font-size: 28px;
+}
+
+.login .hint {
+  margin-top: -8px;
+}
+
+.login .logo-a {
+  fill: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .top-bar {
+    padding-block: 8px;
+  }
+
+  .top-bar .button.accent {
+    min-height: 40px;
+    padding: 6px 14px 6px 10px;
+    font-size: 15px;
+  }
+
+  .teacher-name {
+    display: none;
+  }
+
+  .band-body {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding-block: 14px 22px;
+  }
+
+  .band-map,
+  .band-aside > .mosaic {
+    width: 100%;
+  }
+
+  .band-map .mosaic {
+    aspect-ratio: 420 / 120;
+  }
+
+  .tabs {
+    gap: 0;
+    padding-inline: calc(var(--gutter) - 8px);
+  }
+
+  .tabs a {
+    gap: 6px;
+    padding-inline: 11px;
+    font-size: 15px;
+  }
+
+  .tab-count {
+    display: none;
+  }
+
+  main {
+    padding-block: 24px 60px;
+  }
+}

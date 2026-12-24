@@ -1,0 +1,9 @@
+# Only what the Dockerfile copies is sent to Docker, and never the keys or the marks.
+*
+!backend/requirements.txt
+!backend/codeviva
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/dist-demo
+**/__pycache__

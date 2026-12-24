@@ -1,0 +1,12 @@
+# Settings with keys in them
+.env
+
+# What the program makes
+codeviva.db*
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+dist/
+dist-demo/

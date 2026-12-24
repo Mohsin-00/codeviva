@@ -1,0 +1,613 @@
+/* ---------------------------------------------------------------- the wall of projects */
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 38px 28px;
+}
+
+.student {
+  display: grid;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.student .mosaic {
+  aspect-ratio: 320 / 190;
+}
+
+.student:hover .mosaic {
+  outline: 3px solid var(--act);
+  outline-offset: 2px;
+}
+
+.student-text {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+}
+
+.student-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.student-head strong {
+  font-size: 19px;
+  font-stretch: 110%;
+  font-weight: 720;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.student-project {
+  color: var(--soft);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.student-text .marks {
+  margin-top: 7px;
+}
+
+.standing {
+  flex: none;
+  font-size: 19px;
+  font-stretch: 112%;
+  font-weight: 760;
+}
+
+.standing.ready {
+  color: var(--soft);
+  font-size: 15px;
+  font-stretch: 100%;
+  font-weight: 600;
+}
+
+.notice {
+  display: flex;
+  gap: 7px;
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.notice .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ink);
+}
+
+.notice.wrong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--wrong);
+}
+
+.no-picture {
+  background: repeating-linear-gradient(45deg, var(--raised) 0 10px, transparent 10px 20px);
+}
+
+/* A project that is being read: its tiles light up one colour after another. */
+.in-progress .tile {
+  fill: color-mix(in oklab, var(--colour) 30%, var(--page));
+  animation: light-up 2.5s ease-in-out infinite;
+}
+
+.in-progress .route { animation-delay: 0.4s; }
+.in-progress .logic { animation-delay: 0.8s; }
+.in-progress .data { animation-delay: 1.2s; }
+.in-progress .rest { animation-delay: 1.6s; }
+
+@keyframes light-up {
+  0%, 60%, 100% { fill: color-mix(in oklab, var(--colour) 30%, var(--page)); }
+  25% { fill: var(--colour); }
+}
+
+/* ---------------------------------------------------------------- as a list */
+
+.list {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.list th {
+  padding: 8px 14px;
+  border-bottom: 1.5px solid var(--strong-line);
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.list td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.list small {
+  display: block;
+  color: var(--soft);
+}
+
+.list .marks {
+  flex-wrap: nowrap;
+}
+
+.list .right {
+  text-align: right;
+}
+
+.list .notice {
+  margin-top: 0;
+}
+
+.list .notice + .notice {
+  margin-top: 4px;
+}
+
+.list tbody a {
+  text-decoration: none;
+}
+
+.list tbody tr:hover {
+  background: var(--panel);
+}
+
+.list-picture {
+  width: 124px;
+}
+
+.list-picture .mosaic {
+  width: 96px;
+  height: 56px;
+}
+
+.list .wrong td {
+  color: var(--wrong);
+}
+
+/* ---------------------------------------------------------------- the first start */
+
+.first .band-body {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  padding-block: 44px 60px;
+}
+
+.first h1 {
+  font-size: clamp(34px, 5.4vw, 62px);
+}
+
+.first .band-about {
+  max-width: 46ch;
+  font-size: 18px;
+}
+
+.example {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.example .mosaic {
+  padding: 6px 6px 0;
+}
+
+.example figcaption {
+  padding: 16px 20px 20px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.example figcaption span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 60px;
+}
+
+.try > div {
+  display: grid;
+  gap: 8px;
+  max-width: 64ch;
+}
+
+/* ---------------------------------------------------------------- new vivas */
+
+.new {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  gap: 48px clamp(40px, 7vw, 110px);
+}
+
+.new form {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.new form > .primary {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.new .hint {
+  margin-top: -8px;
+}
+
+.where {
+  align-self: start;
+  display: grid;
+  gap: 12px;
+}
+
+.where ul {
+  display: grid;
+  gap: 10px;
+}
+
+.where li {
+  padding-left: 18px;
+  text-indent: -18px;
+}
+
+.where li::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  background: var(--turquoise);
+}
+
+.where li:nth-child(2)::before { background: var(--saffron); }
+.where li:nth-child(3)::before { background: var(--cobalt); }
+
+.lengths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 6px;
+  border: 1.5px solid var(--strong-line);
+  border-radius: 5px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.lengths label {
+  position: relative;
+  cursor: pointer;
+}
+
+.lengths label + label {
+  border-left: 1.5px solid var(--strong-line);
+}
+
+.lengths input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lengths span {
+  display: grid;
+  justify-items: center;
+  padding: 9px 2px;
+  line-height: 1.25;
+}
+
+.lengths small {
+  font-weight: 400;
+}
+
+.lengths :checked + span {
+  background: var(--act);
+  color: var(--on-act);
+}
+
+.lengths :focus-visible + span {
+  outline: 3px solid var(--turquoise);
+  outline-offset: -4px;
+}
+
+.preview {
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--panel);
+}
+
+.preview td {
+  padding-block: 7px;
+}
+
+/* ---------------------------------------------------------------- what the class knows */
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px 64px;
+}
+
+.results-left {
+  display: grid;
+  align-content: start;
+  gap: 40px;
+}
+
+.results section {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.results .wide {
+  grid-column: 1 / -1;
+}
+
+.section-about {
+  margin-top: -10px;
+}
+
+.strip {
+  padding-top: 36px;
+}
+
+.strip-dots {
+  position: relative;
+  border-bottom: 1.5px solid var(--strong-line);
+}
+
+.strip-dot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--act);
+  color: var(--on-act);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.strip-dot:hover,
+.strip-dot:focus-visible {
+  z-index: 2;
+  background: var(--ink);
+  color: var(--page);
+}
+
+.tip {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  display: none;
+  translate: -50% 0;
+  padding: 5px 10px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.strip-dot:hover .tip,
+.strip-dot:focus-visible .tip {
+  display: block;
+}
+
+.average {
+  position: absolute;
+  top: -34px;
+  bottom: 0;
+  border-left: 1.5px dashed var(--soft);
+  pointer-events: none;
+}
+
+.average span {
+  position: absolute;
+  top: -4px;
+  left: 7px;
+  color: var(--soft);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.strip-axis {
+  position: relative;
+  height: 24px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.strip-axis span {
+  position: absolute;
+  top: 5px;
+  translate: -50% 0;
+}
+
+.strip-axis span:first-child { translate: -13px 0; }
+.strip-axis span:last-child { translate: calc(-100% + 13px) 0; }
+
+.again {
+  display: grid;
+  gap: 14px;
+}
+
+.again li {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+}
+
+.again-share {
+  font-size: 26px;
+  font-stretch: 112%;
+  font-weight: 760;
+  line-height: 1.1;
+}
+
+.again small {
+  display: block;
+  color: var(--soft);
+}
+
+.grid {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 2px;
+  table-layout: fixed;
+}
+
+.grid th {
+  padding: 6px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.grid th:first-child {
+  width: 170px;
+  padding-left: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.grid thead th {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.grid td {
+  height: 40px;
+  padding: 4px;
+  text-align: center;
+}
+
+.grid tfoot td,
+.grid tfoot th {
+  padding-top: 10px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.grid .grid-all {
+  color: var(--ink);
+  font-weight: 720;
+}
+
+/* From light to full: the more points, the more colour. */
+.cell { background: var(--panel); }
+.cell.none { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.cell.step-0 { background: color-mix(in oklab, var(--act) 9%, var(--panel)); }
+.cell.step-1 { background: color-mix(in oklab, var(--act) 22%, var(--panel)); }
+.cell.step-2 { background: color-mix(in oklab, var(--act) 38%, var(--panel)); }
+.cell.step-3 { background: color-mix(in oklab, var(--act) 60%, var(--panel)); }
+.cell.step-4 { background: color-mix(in oklab, var(--act) 86%, var(--panel)); }
+
+.cell-marks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+}
+
+.cell .mark .ring { stroke: var(--ink); }
+.cell .mark .fill { fill: var(--ink); }
+.cell.step-3 .mark .ring,
+.cell.step-4 .mark .ring { stroke: var(--on-act); }
+.cell.step-3 .mark .fill,
+.cell.step-4 .mark .fill { fill: var(--on-act); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.legend .mark:not(:first-child) {
+  margin-left: 14px;
+}
+
+.pairs {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 1000px) {
+  .new,
+  .results,
+  .first .band-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 620px) {
+  .two-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* On a phone, one student is one line: the picture on the left, the rest beside it. */
+@media (max-width: 760px) {
+  .wall {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .student {
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  }
+
+  .student .mosaic {
+    aspect-ratio: 1;
+  }
+
+  .student-head strong,
+  .standing {
+    font-size: 18px;
+  }
+
+  .toolbar .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .toolbar select {
+    flex: 1;
+  }
+
+  .first .band-body {
+    padding-block: 20px 34px;
+  }
+
+  .results {
+    gap: 44px;
+  }
+}

@@ -1,0 +1,557 @@
+/*
+  The colours are those of the tile work on the old buildings of Lahore and Multan: cobalt,
+  turquoise, saffron and brick, on a light glaze or on the dark line between the tiles.
+
+  In the drawings, a colour says what a function works with. Marks are never coloured: they are
+  discs that are full, half full or empty, so they mean the same to everybody.
+*/
+
+:root {
+  color-scheme: light;
+
+  --page: #f2f4fa;
+  --panel: #ffffff;
+  --raised: #e9ecf6;
+  --ink: #1b1436;
+  --soft: #595376;
+  --line: #d5d7e8;
+  --strong-line: #a4a2be;
+
+  --cobalt: #2f55d4;
+  --turquoise: #11a69d;
+  --saffron: #f2a31b;
+  --brick: #cf4b2d;
+  --stone: #c3c1d6;
+
+  --act: #2446c8; /* what can be pressed, and marks */
+  --on-act: #ffffff;
+  --act-tint: #e4e9fb;
+  --band: #2340b8;
+  --on-band: #ffffff;
+  --band-soft: #d3dcfb;
+  --night: #1b1436; /* the viva itself */
+  --glow: #f7b131;
+  --focus-line: #fdf0d0;
+  --wrong: #b03318;
+
+  /* Tiles get lighter towards --glaze and darker towards --depth. */
+  --glaze: #ffffff;
+  --depth: #1b1436;
+  --light-step: 72%;
+  --dark-step: 74%;
+
+  --word: #2340b8;
+  --text: #0a7068;
+  --digit: #a93d18;
+  --type: #7a4d00;
+
+  --sans: "Mona Sans Variable", system-ui, sans-serif;
+  --mono: "Commit Mono", ui-monospace, Consolas, monospace;
+  --gutter: clamp(16px, 3.6vw, 48px);
+  --width: 1320px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #130f27;
+  --panel: #1c1738;
+  --raised: #282148;
+  --ink: #f0eefb;
+  --soft: #b0abcd;
+  --line: #342d5a;
+  --strong-line: #635b91;
+
+  --cobalt: #5f7ff0;
+  --turquoise: #1fa89f;
+  --saffron: #d28d12;
+  --brick: #c4452b;
+  --stone: #4f4875;
+
+  --act: #93a9ff;
+  --on-act: #130f27;
+  --act-tint: #2a2759;
+  --band: #2338a4;
+  --band-soft: #cdd7ff;
+  --night: #0c0919;
+  --focus-line: #3a2f3c;
+  --wrong: #ff9a80;
+
+  --glaze: #1c1738;
+  --depth: #ffffff;
+  --light-step: 76%;
+  --dark-step: 78%;
+
+  --word: #a3b5ff;
+  --text: #63d6cb;
+  --digit: #ffa386;
+  --type: #f3c470;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure,
+blockquote,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-stretch: 116%;
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 21px;
+  font-stretch: 112%;
+  font-weight: 720;
+  line-height: 1.25;
+  letter-spacing: -0.008em;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--strong-line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+small {
+  font-size: 14px;
+}
+
+code {
+  padding: 0.05em 0.28em;
+  border-radius: 3px;
+  background: var(--raised);
+  font: 0.9em/1 var(--mono);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+q {
+  quotes: "“" "”";
+}
+
+:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 2px;
+}
+
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--strong-line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 600 16px/1.2 var(--sans);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  border-color: var(--ink);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button.primary,
+.button.primary {
+  border-color: var(--act);
+  background: var(--act);
+  color: var(--on-act);
+}
+
+button.primary:hover,
+.button.primary:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+
+button.accent,
+.button.accent {
+  border-color: var(--glow);
+  background: var(--glow);
+  color: #1b1436;
+}
+
+button.accent:hover,
+.button.accent:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+button.outline,
+.button.outline {
+  border-color: currentColor;
+  background: none;
+  color: inherit;
+}
+
+button.outline:hover,
+.button.outline:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+button.small,
+.button.small {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 15px;
+}
+
+button.quiet {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--strong-line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+button.quiet:hover {
+  text-decoration-color: currentColor;
+}
+
+button.danger {
+  color: var(--wrong);
+}
+
+.icon-button {
+  width: 44px;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  color: inherit;
+}
+
+.segments {
+  display: inline-flex;
+  border: 1.5px solid var(--strong-line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.segments button {
+  min-height: 41px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 0;
+  font-size: 15px;
+}
+
+.segments button + button {
+  border-left: 1.5px solid var(--strong-line);
+}
+
+.segments [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.segments.wide {
+  display: flex;
+}
+
+.segments.wide button {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------------------------------------------------------------- fields */
+
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--strong-line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--sans);
+}
+
+select {
+  width: auto;
+  padding-right: 34px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.two-fields {
+  display: grid;
+  gap: 18px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--act);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 380px;
+}
+
+.search .icon {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.search input:not([type="checkbox"], [type="radio"]) {
+  padding-left: 40px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.toolbar > .segments:last-child {
+  margin-left: auto;
+}
+
+/* ---------------------------------------------------------------- small texts */
+
+.hint,
+.fine-print,
+.section-about {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.fine-print {
+  font-size: 14px;
+}
+
+.error {
+  padding: 12px 16px;
+  border-left: 5px solid var(--brick);
+  background: var(--panel);
+  font-weight: 500;
+}
+
+.error-text {
+  color: var(--wrong);
+  font-size: 15px;
+}
+
+.loading,
+.empty {
+  padding: 28px 0;
+  color: var(--soft);
+}
+
+.path {
+  font-family: var(--mono);
+  font-size: 0.93em;
+  overflow-wrap: anywhere;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+/* ---------------------------------------------------------------- marks and pins */
+
+.marks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.mark {
+  flex: none;
+  display: block;
+}
+
+.mark .ring {
+  fill: none;
+  stroke: var(--act);
+  stroke-width: 2;
+}
+
+.mark .fill {
+  fill: var(--act);
+}
+
+.mark-none .fill {
+  fill: var(--strong-line);
+}
+
+.pin {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--panel);
+  font-weight: 760;
+  font-stretch: 108%;
+}
+
+.pin.done {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.small-pin {
+  width: 28px;
+  height: 28px;
+  border-width: 2px;
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- tiles */
+
+.tile.page { --colour: var(--cobalt); }
+.tile.route { --colour: var(--saffron); }
+.tile.logic { --colour: var(--turquoise); }
+.tile.data { --colour: var(--brick); }
+.tile.rest { --colour: var(--stone); }
+.tile.person-0 { --colour: var(--cobalt); }
+.tile.person-1 { --colour: var(--saffron); }
+.tile.person-2 { --colour: var(--turquoise); }
+.tile.person-3 { --colour: var(--brick); }
+
+.tile { fill: var(--colour); }
+.tile.shade-0 { fill: color-mix(in oklab, var(--colour) var(--light-step), var(--glaze)); }
+.tile.shade-2 { fill: color-mix(in oklab, var(--colour) var(--dark-step), var(--depth)); }
+
+.mosaic {
+  display: block;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,97 @@
+/* The result on paper, to be signed. */
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --page: #ffffff;
+    --panel: #ffffff;
+    --ink: #000000;
+    --soft: #333333;
+    --line: #bbbbbb;
+    --strong-line: #777777;
+    --act: #1b1436;
+    --act-tint: #e4e4ee;
+    --stone: #bbbbcc;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .band,
+  .actions,
+  .question-actions,
+  .remove,
+  .beside,
+  .among,
+  .live-foot {
+    display: none !important;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .result {
+    gap: 22px;
+  }
+
+  .sheet li {
+    padding-block: 9px;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .print-only h1 {
+    font-size: 24pt;
+  }
+
+  .result-head {
+    grid-template-columns: auto !important;
+  }
+
+  .area-results li {
+    grid-template-columns: 70px minmax(0, 1fr) 46px 110px;
+  }
+
+  .bar {
+    height: 10px;
+  }
+
+  .sheet li,
+  .question {
+    break-inside: avoid;
+  }
+
+  .question-text {
+    font-size: 11pt;
+  }
+
+  .big {
+    font-size: 34pt;
+  }
+
+  .signature {
+    display: flex;
+    gap: 60px;
+    margin-top: 40px;
+  }
+
+  .signature span {
+    flex: 1;
+    padding-top: 6px;
+    border-top: 1px solid #000000;
+  }
+}

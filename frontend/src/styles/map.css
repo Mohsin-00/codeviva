@@ -1,0 +1,304 @@
+/* The map of a program. */
+
+.map-page {
+  display: grid;
+  gap: 32px;
+}
+
+.map-page.with-details {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+}
+
+.with-details > section {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+
+.map-page .toolbar {
+  margin-bottom: 16px;
+}
+
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--soft);
+}
+
+.found button {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.found small {
+  color: var(--soft);
+  font-family: var(--sans);
+  font-weight: 400;
+}
+
+.drawing {
+  width: 100%;
+  min-height: 300px;
+}
+
+.drawing svg {
+  display: block;
+  overflow: visible;
+}
+
+.drawing [data-tile] {
+  cursor: pointer;
+}
+
+.drawing rect.tile {
+  rx: 2px;
+  transition: opacity 0.15s;
+}
+
+.drawing [data-tile]:hover rect {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.drawing .dim {
+  opacity: 0.26;
+}
+
+.drawing rect.open {
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+
+.file-name {
+  fill: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* The writing on a tile is dark or light, whichever can be read on its colour. */
+text.tile-name {
+  fill: #1b1436;
+  font-size: 12.5px;
+  font-weight: 550;
+  pointer-events: none;
+}
+
+text.tile-name.page.shade-1,
+text.tile-name.page.shade-2,
+text.tile-name.person-0,
+text.tile-name.data.shade-1,
+text.tile-name.data.shade-2,
+text.tile-name.logic.shade-2,
+text.tile-name.route.shade-2,
+text.tile-name.person-3 {
+  fill: #ffffff;
+}
+
+[data-theme="dark"] text.tile-name {
+  fill: #ffffff;
+}
+
+[data-theme="dark"] text.tile-name.route.shade-1,
+[data-theme="dark"] text.tile-name.person-1,
+[data-theme="dark"] text.tile-name.logic.shade-2,
+[data-theme="dark"] text.tile-name.route.shade-2,
+[data-theme="dark"] text.tile-name.page.shade-2,
+[data-theme="dark"] text.tile-name.data.shade-2 {
+  fill: #1b1436;
+}
+
+.lines {
+  pointer-events: none;
+}
+
+.lines path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.lines .halo {
+  stroke: var(--page);
+  stroke-width: 5.5;
+}
+
+.lines .arrow {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.lines marker path {
+  fill: var(--ink);
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin circle {
+  fill: #ffffff;
+  stroke: #1b1436;
+  stroke-width: 2.2;
+}
+
+.map-pin text {
+  fill: #1b1436;
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 16px;
+}
+
+.map-legend button {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-color: transparent;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.map-legend button:hover,
+.map-legend [aria-pressed="true"] {
+  border-color: var(--ink);
+}
+
+.map-legend p {
+  flex-basis: 100%;
+  max-width: 80ch;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  background: var(--colour);
+}
+
+.swatch.page, .swatch.person-0 { --colour: var(--cobalt); }
+.swatch.route, .swatch.person-1 { --colour: var(--saffron); }
+.swatch.logic, .swatch.person-2 { --colour: var(--turquoise); }
+.swatch.data, .swatch.person-3 { --colour: var(--brick); }
+.swatch.rest { --colour: var(--stone); }
+
+/* ---------------------------------------------------------------- one function */
+
+.details {
+  align-self: start;
+  display: grid;
+  gap: 14px;
+}
+
+.details header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.details h2 {
+  font-family: var(--mono);
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.details p {
+  overflow-wrap: anywhere;
+}
+
+.neighbours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: var(--soft);
+}
+
+.neighbours button.small {
+  min-height: 32px;
+  padding: 3px 9px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.details .rows {
+  max-height: 340px;
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.asked-here {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.asked-here li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.details .bank {
+  margin-top: 8px;
+}
+
+.details > button {
+  justify-self: start;
+}
+
+@media (max-width: 1080px) {
+  .map-page.with-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .with-details > section {
+    position: static;
+  }
+}
+
+/* On a phone, the function comes up from below, and the map stays in sight above it. */
+@media (max-width: 760px) {
+  .details {
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 0;
+    max-height: 56dvh;
+    padding: 6px var(--gutter) 24px;
+    border-top: 1.5px solid var(--strong-line);
+    background: var(--page);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: come-up 0.2s ease-out;
+  }
+
+  .details header {
+    position: sticky;
+    z-index: 1;
+    top: -6px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 6px 6px 6px var(--gutter);
+    background: var(--page);
+  }
+
+  .with-details .map-legend {
+    padding-bottom: 50dvh;
+  }
+}
+
+@keyframes come-up {
+  from {
+    translate: 0 40px;
+    opacity: 0;
+  }
+}
